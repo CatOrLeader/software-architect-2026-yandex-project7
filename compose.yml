@@ -1,0 +1,38 @@
+services:
+  ollama:
+    image: ollama/ollama:0.6.8
+    volumes:
+      - models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  model:
+    image: ollama/ollama:0.6.8
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-ec"]
+    command: ['ollama show qwen2.5:1.5b >/dev/null 2>&1 || ollama pull qwen2.5:1.5b']
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+  bot:
+    build: .
+    ports:
+      - "127.0.0.1:8077:8077"
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      BIND_HOST: 0.0.0.0
+      HF_HOME: /cache/huggingface
+    volumes:
+      - encoder:/cache/huggingface
+    depends_on:
+      model:
+        condition: service_completed_successfully
+
+volumes:
+  encoder:
+  models:

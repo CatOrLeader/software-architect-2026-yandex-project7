@@ -1,0 +1,6 @@
+.git
+.venv
+.cache
+__pycache__
+demo
+*.pyc
