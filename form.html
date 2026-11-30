@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Справочник экспедиции</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0; background:#f2f3eb; color:#202b27; font:17px/1.5 "Inter","Helvetica Neue",sans-serif}
+main {margin:36px auto; width:min(800px,94%); border-top:5px solid #28694e; background:#fff; padding:24px 34px 32px}
+h1 {margin:0 0 20px; font-size:27px} h2,label {display:block; margin:20px 0 6px; font-size:16px; font-weight:650}
+form div {display:flex; gap:8px} input,button {font:inherit; border:1px solid #89978f; padding:8px 12px; border-radius:4px}
+input {min-width:0; flex:1} button {background:#235940; color:white; cursor:pointer} p {font-size:22px; margin:0}
+blockquote {margin:0 0 6px; border-left:3px solid #76a58d; padding-left:12px} code {font-size:14px; color:#46554b}
+</style><main>
+<h1>Справочник экспедиции</h1>
+<form method="get"><label for="q">Вопрос</label><div><input id="q" name="question" value="$question" maxlength="1500" required><button>Спросить</button></div></form>
+$result
+</main></html>

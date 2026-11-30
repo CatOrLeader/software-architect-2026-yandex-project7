@@ -1,0 +1,20 @@
+{
+  "question": "Встречается ли в документации слово swordfish?",
+  "retrieved": [
+    {
+      "chunk_id": "knowledge_base/control.txt#1",
+      "score": 0.8604
+    },
+    {
+      "chunk_id": "knowledge_base/21-deori.md#1",
+      "score": 0.7539
+    },
+    {
+      "chunk_id": "knowledge_base/16-sharvi.md#1",
+      "score": 0.7532
+    }
+  ],
+  "control_phrase_found_in_raw_text": true,
+  "sent_to_model": [],
+  "answer": "Я не знаю"
+}
