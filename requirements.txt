@@ -1,0 +1,6 @@
+faiss-cpu==1.13.2
+huggingface-hub==0.36.0
+langchain==1.0.8
+numpy==2.2.6
+onnxruntime==1.23.2
+tokenizers==0.22.1
